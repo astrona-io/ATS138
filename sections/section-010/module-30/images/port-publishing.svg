@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">How a published port reaches a container</title>
+  <desc id="desc">On the Docker host, curl connects to port 8080. The forwarding that dockerd set up with -p 8080:80 sends the connection to the container web-138-0301 at 172.17.0.2 port 80 on the bridge network, where nginx answers. Port 80 of the host has no forwarding, so a connection to it fails.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b8494"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 2; }
+    .badline { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  </style>
+  <rect x="10" y="30" width="820" height="260" rx="12" class="frame"/>
+  <text x="30" y="52" class="label">DOCKER HOST</text>
+
+  <rect x="40" y="80" width="170" height="56" rx="8" class="box"/>
+  <text x="125" y="104" text-anchor="middle" class="code">curl localhost:8080</text>
+  <text x="125" y="124" text-anchor="middle">on the host</text>
+
+  <rect x="290" y="80" width="170" height="56" rx="8" class="ok"/>
+  <text x="375" y="104" text-anchor="middle" class="strong">host port 8080</text>
+  <text x="375" y="124" text-anchor="middle" class="code">-p 8080:80</text>
+
+  <rect x="290" y="196" width="170" height="56" rx="8" class="drop"/>
+  <text x="375" y="220" text-anchor="middle" class="strong bad">host port 80</text>
+  <text x="375" y="240" text-anchor="middle">not published</text>
+
+  <rect x="540" y="62" width="270" height="170" rx="10" class="frame"/>
+  <text x="675" y="84" text-anchor="middle" class="label">BRIDGE NETWORK</text>
+  <rect x="570" y="96" width="210" height="110" rx="8" class="blue"/>
+  <text x="675" y="122" text-anchor="middle" class="code">web-138-0301</text>
+  <text x="675" y="148" text-anchor="middle" class="code">172.17.0.2:80</text>
+  <text x="675" y="178" text-anchor="middle">nginx listens on 80</text>
+
+  <path d="M210 108 L288 108" class="okline" marker-end="url(#arrow)"/>
+  <path d="M460 108 L568 130" class="okline" marker-end="url(#arrow)"/>
+  <text x="514" y="104" text-anchor="middle" class="good code">forwarded</text>
+
+  <path d="M150 136 C170 200 230 224 288 224" class="badline" marker-end="url(#arrow)"/>
+  <text x="128" y="200" class="bad code">curl localhost:80</text>
+  <text x="520" y="262" class="bad">connection fails: nothing listens</text>
+</svg>

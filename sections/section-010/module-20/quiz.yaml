@@ -1,0 +1,172 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats138-010-02
+course_id: ATS138
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Look Inside A Running Container
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats138-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain where container logs come from.
+  source_readings:
+  - sections/section-010/module-20/course-010-read-container-logs.md
+  prompt: An application in a container writes its log only to `/var/log/app.log` inside the container. What does `docker logs` show for it?
+  options:
+  - id: a
+    text: The content of `/var/log/app.log`, because Docker reads every file under `/var/log`.
+    explanation: Docker does not read log files inside the container.
+  - id: b
+    text: Nothing from that file, because `docker logs` shows only stdout and stderr of the main process.
+    explanation: Correct. `dockerd` captures the two output streams, not files.
+  - id: c
+    text: The content of the file, but only with `-f`.
+    explanation: '`-f` follows the same captured streams; it does not read files.'
+  - id: d
+    text: An error, because the container has no logs.
+    explanation: '`docker logs` succeeds and prints whatever the main process wrote to stdout and stderr.'
+  correct_option: b
+  explanation: '`docker logs` reads the stdout and stderr lines that `dockerd` captured from the main process.'
+- id: ats138-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Limit the log output.
+  source_readings:
+  - sections/section-010/module-20/course-010-read-container-logs.md
+  prompt: Which command prints only the last 20 log lines of `relay`, each with its time stamp?
+  options:
+  - id: a
+    text: '`docker logs -f 20 relay`'
+    explanation: '`-f` follows new lines; it takes no number.'
+  - id: b
+    text: '`docker logs --since 20 relay`'
+    explanation: '`--since` takes a time or a duration, such as `20m`, not a line count.'
+  - id: c
+    text: '`docker exec relay tail -n 20`'
+    explanation: This runs `tail` inside the container with no file to read; it does not read the captured logs.
+  - id: d
+    text: '`docker logs -t --tail 20 relay`'
+    explanation: Correct. `--tail` limits the lines and `-t` adds the stored time stamps.
+  correct_option: d
+  explanation: '`--tail N` prints the last N lines; `-t` prints the time stamp `dockerd` stored with each line.'
+- id: ats138-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the logs of a container that has stopped.
+  source_readings:
+  - sections/section-010/module-20/course-010-read-container-logs.md
+  - sections/section-010/module-20/course-020-run-commands-with-docker-exec.md
+  prompt: The container `probe` exits two seconds after it starts. How do you find out why?
+  options:
+  - id: a
+    text: Run `docker exec probe cat /var/log/error.log`.
+    explanation: '`docker exec` needs a running container.'
+  - id: b
+    text: Run `docker stats probe`.
+    explanation: '`docker stats` measures resource use of running containers; it does not explain why one stopped.'
+  - id: c
+    text: Run `docker logs probe`; the logs stay available while the container exists.
+    explanation: Correct. The error that ended it is usually in the last lines.
+  - id: d
+    text: Remove it with `docker rm probe` and read the logs afterwards.
+    explanation: Removing the container deletes its logs.
+  correct_option: c
+  explanation: '`docker logs` works on exited containers until they are removed; `docker exec` works only on running ones.'
+- id: ats138-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run a command with redirection inside a container.
+  source_readings:
+  - sections/section-010/module-20/course-020-run-commands-with-docker-exec.md
+  prompt: You want to create `/tmp/flag` with the text `on` inside the running container `orbit`. Which command does it?
+  options:
+  - id: a
+    text: '`docker exec orbit echo on > /tmp/flag`'
+    explanation: The host shell handles `>` and writes `/tmp/flag` on the host.
+  - id: b
+    text: '`docker run orbit sh -c ''echo on > /tmp/flag''`'
+    explanation: '`docker run` needs an image and makes a new container; `orbit` is a container.'
+  - id: c
+    text: '`docker exec orbit sh -c ''echo on > /tmp/flag''`'
+    explanation: Correct. The container's shell handles the `>` inside the container.
+  - id: d
+    text: '`docker exec -d orbit > /tmp/flag on`'
+    explanation: This sends the output of `docker exec` to a host file and runs no `echo`.
+  correct_option: c
+  explanation: Shell features such as `>` and `|` must be passed to `sh -c` to run inside the container.
+- id: ats138-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain a failed docker exec.
+  source_readings:
+  - sections/section-010/module-20/course-020-run-commands-with-docker-exec.md
+  prompt: '`docker exec -it cargo bash` fails with `exec: "bash": executable file not found in $PATH`. The container runs an Alpine image. What do you do?'
+  options:
+  - id: a
+    text: Restart the container, then try `bash` again.
+    explanation: A restart does not add programs to the image.
+  - id: b
+    text: Add `sudo` before `docker exec`.
+    explanation: The error is about a missing program in the container, not about permissions.
+  - id: c
+    text: Use `docker exec -it cargo sh`, because the image has `sh` but no `bash`.
+    explanation: Correct. Small images often ship only `sh`.
+  - id: d
+    text: Use `docker attach cargo bash`.
+    explanation: '`docker attach` connects to the main process; it does not start `bash`.'
+  correct_option: c
+  explanation: '`docker exec` can only run programs that exist inside the container''s file system.'
+- id: ats138-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read one field with docker inspect.
+  source_readings:
+  - sections/section-010/module-20/course-030-inspect-and-stats.md
+  prompt: Which command prints the IP address of the container `db` on Docker Engine 29?
+  options:
+  - id: a
+    text: '`docker inspect -f ''{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'' db`'
+    explanation: Correct. The address lives under each network in `NetworkSettings.Networks`.
+  - id: b
+    text: '`docker inspect -f ''{{.NetworkSettings.IPAddress}}'' db`'
+    explanation: Docker Engine 29 removed this field; the template fails.
+  - id: c
+    text: '`docker exec db ip address`'
+    explanation: Many images have no `ip` tool, and this is not a `docker inspect` field.
+  - id: d
+    text: '`docker stats --format ''{{.IPAddress}}'' db`'
+    explanation: '`docker stats` has no IP address column.'
+  correct_option: a
+  explanation: A container can be on several networks, so the address is read per network with `range`.
+- id: ats138-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the busiest container.
+  source_readings:
+  - sections/section-010/module-20/course-030-inspect-and-stats.md
+  prompt: You want one snapshot of the CPU use of all running containers, in a script. Which command fits?
+  options:
+  - id: a
+    text: '`docker stats`'
+    explanation: Without `--no-stream` it refreshes until Ctrl+C and never returns in a script.
+  - id: b
+    text: '`docker stats --no-stream`'
+    explanation: Correct. `--no-stream` prints one sample and returns.
+  - id: c
+    text: '`docker top`'
+    explanation: '`docker top` lists the processes of one container; it has no CPU percentage per container.'
+  - id: d
+    text: '`docker inspect -f ''{{.State.CPU}}''`'
+    explanation: '`docker inspect` holds settings and state, not live CPU use.'
+  correct_option: b
+  explanation: '`docker stats` reads live numbers per container; `--no-stream` takes one sample.'

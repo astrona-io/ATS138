@@ -1,0 +1,172 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats138-010-01
+course_id: ATS138
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: The Life Of A Container
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats138-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run a named container in the background.
+  source_readings:
+  - sections/section-010/module-10/course-010-run-a-container.md
+  prompt: Which command starts `nginx:1.30.8-alpine` in the background in a container named `beacon`?
+  options:
+  - id: a
+    text: '`docker run nginx:1.30.8-alpine -d --name beacon`'
+    explanation: Words after the image name are the command for the container, so `-d --name beacon` goes to nginx.
+  - id: b
+    text: '`docker start -d --name beacon nginx:1.30.8-alpine`'
+    explanation: '`docker start` starts an existing container; it does not make one from an image.'
+  - id: c
+    text: '`docker run -d --name beacon nginx:1.30.8-alpine`'
+    explanation: Correct. `-d` returns at once and `--name` sets the name; both come before the image.
+  - id: d
+    text: '`docker create --name beacon nginx:1.30.8-alpine`'
+    explanation: '`docker create` makes the container but does not start it.'
+  correct_option: c
+  explanation: '`docker run` makes and starts a container. Options such as `-d` and `--name` go before the image name.'
+- id: ats138-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List all containers, also the ones that do not run.
+  source_readings:
+  - sections/section-010/module-10/course-010-run-a-container.md
+  - sections/section-010/module-10/course-020-the-states-of-a-container.md
+  prompt: A container ended right after `docker run -d`, and `docker ps` does not show it. Which command shows it?
+  options:
+  - id: a
+    text: '`docker ps -d`'
+    explanation: '`docker ps` has no `-d` option for showing stopped containers.'
+  - id: b
+    text: '`docker image ls`'
+    explanation: This lists images, not containers.
+  - id: c
+    text: '`docker ps -a`'
+    explanation: Correct. `-a` lists every container, also created and exited ones.
+  - id: d
+    text: '`docker logs -a`'
+    explanation: '`docker logs` reads output of one container; it does not list containers.'
+  correct_option: c
+  explanation: '`docker ps` lists running containers only. `docker ps -a` adds created and exited containers.'
+- id: ats138-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the states of a container.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-states-of-a-container.md
+  prompt: '`docker ps -a` shows `Created` in the `STATUS` column of `probe`. What does that mean?'
+  options:
+  - id: a
+    text: The container runs and was created a moment ago.
+    explanation: A running container shows `Up`, not `Created`.
+  - id: b
+    text: The container ended with exit code 0.
+    explanation: An ended container shows `Exited (0)`.
+  - id: c
+    text: The image is still being pulled.
+    explanation: Pulling happens before Docker makes the container; it is not a container state.
+  - id: d
+    text: The container exists, but its main process has never started.
+    explanation: Correct. `docker create` leaves a container in this state until `docker start`.
+  correct_option: d
+  explanation: The states are created, running, paused, exited, restarting, removing and dead. Created means the process never ran.
+- id: ats138-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why some containers take ten seconds to stop.
+  source_readings:
+  - sections/section-010/module-10/course-030-stop-start-restart-remove.md
+  prompt: '`docker stop relay` always takes about 10 seconds. The main process is `sleep 3600`. Why?'
+  options:
+  - id: a
+    text: Docker always waits 10 seconds before it stops any container.
+    explanation: A process that handles `SIGTERM`, such as Redis, stops in well under a second.
+  - id: b
+    text: The process ignores `SIGTERM` as process ID 1, so `dockerd` waits the grace period and then sends `SIGKILL`.
+    explanation: Correct. The default grace period is 10 seconds.
+  - id: c
+    text: The container is paused, and Docker unpauses it first.
+    explanation: A paused container is not the cause; the process ignored the signal.
+  - id: d
+    text: The image is too big to stop quickly.
+    explanation: The image size does not affect how a process reacts to a signal.
+  correct_option: b
+  explanation: '`docker stop` sends `SIGTERM`, waits up to 10 seconds, then sends `SIGKILL`. `-t` changes the wait.'
+- id: ats138-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Start an existing container again.
+  source_readings:
+  - sections/section-010/module-10/course-030-stop-start-restart-remove.md
+  prompt: The container `cargo` is exited. You want the same container, with its files, to run again. Which command do you use?
+  options:
+  - id: a
+    text: '`docker start cargo`'
+    explanation: Correct. `docker start` runs the existing container again with the same ID.
+  - id: b
+    text: '`docker run --name cargo <image>`'
+    explanation: This makes a new container, and it fails because the name is taken.
+  - id: c
+    text: '`docker unpause cargo`'
+    explanation: '`docker unpause` works only on a paused container.'
+  - id: d
+    text: '`docker create cargo`'
+    explanation: '`docker create` makes a new container from an image.'
+  correct_option: a
+  explanation: '`docker start` and `docker restart` reuse a container. `docker run` always makes a new one.'
+- id: ats138-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove a running container.
+  source_readings:
+  - sections/section-010/module-10/course-030-stop-start-restart-remove.md
+  prompt: '`docker rm orbit` fails with `container is running: stop the container before removing or force remove`. Which command removes it in one step?'
+  options:
+  - id: a
+    text: '`docker rm -f orbit`'
+    explanation: Correct. `-f` kills the container and removes it.
+  - id: b
+    text: '`docker image rm orbit`'
+    explanation: This removes an image, not a container.
+  - id: c
+    text: '`docker stop --rm orbit`'
+    explanation: '`docker stop` has no `--rm` option.'
+  - id: d
+    text: '`docker kill orbit`'
+    explanation: '`docker kill` ends the process, but the container stays until `docker rm`.'
+  correct_option: a
+  explanation: '`dockerd` refuses to remove a running container unless you add `-f`, or you stop it first.'
+- id: ats138-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read an exit code.
+  source_readings:
+  - sections/section-010/module-10/course-030-stop-start-restart-remove.md
+  prompt: '`docker ps -a` shows `Exited (137)` for a container. What ended it?'
+  options:
+  - id: a
+    text: The signal `SIGKILL`, for example from `docker kill` or the end of the stop grace period.
+    explanation: Correct. 137 is 128 plus 9, the number of `SIGKILL`.
+  - id: b
+    text: The program finished its work without an error.
+    explanation: Success is exit code 0.
+  - id: c
+    text: '`docker pause`.'
+    explanation: A paused container shows `Up ... (Paused)`, not an exit code.
+  - id: d
+    text: '`docker rm`.'
+    explanation: A removed container is gone; `docker ps -a` does not list it.
+  correct_option: a
+  explanation: An exit code above 128 means a signal ended the process; 137 is `SIGKILL`.

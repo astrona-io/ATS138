@@ -1,0 +1,345 @@
+# Final domain knowledge check across all modules.
+schema_version: 1
+kind: question_bank
+id: ats138-final
+course_id: ATS138
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats138-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run a named container in the background.
+  source_readings:
+  - sections/section-010/module-10/course-010-run-a-container.md
+  prompt: Which command starts `nginx:1.30.8-alpine` in the background in a container named `beacon`?
+  options:
+  - id: a
+    text: '`docker run nginx:1.30.8-alpine -d --name beacon`'
+    explanation: Words after the image name are the command for the container, so `-d --name beacon` goes to nginx.
+  - id: b
+    text: '`docker start -d --name beacon nginx:1.30.8-alpine`'
+    explanation: '`docker start` starts an existing container; it does not make one from an image.'
+  - id: c
+    text: '`docker run -d --name beacon nginx:1.30.8-alpine`'
+    explanation: Correct. `-d` returns at once and `--name` sets the name; both come before the image.
+  - id: d
+    text: '`docker create --name beacon nginx:1.30.8-alpine`'
+    explanation: '`docker create` makes the container but does not start it.'
+  correct_option: c
+  explanation: '`docker run` makes and starts a container. Options such as `-d` and `--name` go before the image name.'
+- id: ats138-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List all containers, also the ones that do not run.
+  source_readings:
+  - sections/section-010/module-10/course-010-run-a-container.md
+  - sections/section-010/module-10/course-020-the-states-of-a-container.md
+  prompt: A container ended right after `docker run -d`, and `docker ps` does not show it. Which command shows it?
+  options:
+  - id: a
+    text: '`docker ps -d`'
+    explanation: '`docker ps` has no `-d` option for showing stopped containers.'
+  - id: b
+    text: '`docker image ls`'
+    explanation: This lists images, not containers.
+  - id: c
+    text: '`docker ps -a`'
+    explanation: Correct. `-a` lists every container, also created and exited ones.
+  - id: d
+    text: '`docker logs -a`'
+    explanation: '`docker logs` reads output of one container; it does not list containers.'
+  correct_option: c
+  explanation: '`docker ps` lists running containers only. `docker ps -a` adds created and exited containers.'
+- id: ats138-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the states of a container.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-states-of-a-container.md
+  prompt: '`docker ps -a` shows `Created` in the `STATUS` column of `probe`. What does that mean?'
+  options:
+  - id: a
+    text: The container runs and was created a moment ago.
+    explanation: A running container shows `Up`, not `Created`.
+  - id: b
+    text: The container ended with exit code 0.
+    explanation: An ended container shows `Exited (0)`.
+  - id: c
+    text: The image is still being pulled.
+    explanation: Pulling happens before Docker makes the container; it is not a container state.
+  - id: d
+    text: The container exists, but its main process has never started.
+    explanation: Correct. `docker create` leaves a container in this state until `docker start`.
+  correct_option: d
+  explanation: The states are created, running, paused, exited, restarting, removing and dead. Created means the process never ran.
+- id: ats138-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why some containers take ten seconds to stop.
+  source_readings:
+  - sections/section-010/module-10/course-030-stop-start-restart-remove.md
+  prompt: '`docker stop relay` always takes about 10 seconds. The main process is `sleep 3600`. Why?'
+  options:
+  - id: a
+    text: Docker always waits 10 seconds before it stops any container.
+    explanation: A process that handles `SIGTERM`, such as Redis, stops in well under a second.
+  - id: b
+    text: The process ignores `SIGTERM` as process ID 1, so `dockerd` waits the grace period and then sends `SIGKILL`.
+    explanation: Correct. The default grace period is 10 seconds.
+  - id: c
+    text: The container is paused, and Docker unpauses it first.
+    explanation: A paused container is not the cause; the process ignored the signal.
+  - id: d
+    text: The image is too big to stop quickly.
+    explanation: The image size does not affect how a process reacts to a signal.
+  correct_option: b
+  explanation: '`docker stop` sends `SIGTERM`, waits up to 10 seconds, then sends `SIGKILL`. `-t` changes the wait.'
+- id: ats138-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain where container logs come from.
+  source_readings:
+  - sections/section-010/module-20/course-010-read-container-logs.md
+  prompt: An application in a container writes its log only to `/var/log/app.log` inside the container. What does `docker logs` show for it?
+  options:
+  - id: a
+    text: The content of `/var/log/app.log`, because Docker reads every file under `/var/log`.
+    explanation: Docker does not read log files inside the container.
+  - id: b
+    text: Nothing from that file, because `docker logs` shows only stdout and stderr of the main process.
+    explanation: Correct. `dockerd` captures the two output streams, not files.
+  - id: c
+    text: The content of the file, but only with `-f`.
+    explanation: '`-f` follows the same captured streams; it does not read files.'
+  - id: d
+    text: An error, because the container has no logs.
+    explanation: '`docker logs` succeeds and prints whatever the main process wrote to stdout and stderr.'
+  correct_option: b
+  explanation: '`docker logs` reads the stdout and stderr lines that `dockerd` captured from the main process.'
+- id: ats138-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Limit the log output.
+  source_readings:
+  - sections/section-010/module-20/course-010-read-container-logs.md
+  prompt: Which command prints only the last 20 log lines of `relay`, each with its time stamp?
+  options:
+  - id: a
+    text: '`docker logs -f 20 relay`'
+    explanation: '`-f` follows new lines; it takes no number.'
+  - id: b
+    text: '`docker logs --since 20 relay`'
+    explanation: '`--since` takes a time or a duration, such as `20m`, not a line count.'
+  - id: c
+    text: '`docker exec relay tail -n 20`'
+    explanation: This runs `tail` inside the container with no file to read; it does not read the captured logs.
+  - id: d
+    text: '`docker logs -t --tail 20 relay`'
+    explanation: Correct. `--tail` limits the lines and `-t` adds the stored time stamps.
+  correct_option: d
+  explanation: '`--tail N` prints the last N lines; `-t` prints the time stamp `dockerd` stored with each line.'
+- id: ats138-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the logs of a container that has stopped.
+  source_readings:
+  - sections/section-010/module-20/course-010-read-container-logs.md
+  - sections/section-010/module-20/course-020-run-commands-with-docker-exec.md
+  prompt: The container `probe` exits two seconds after it starts. How do you find out why?
+  options:
+  - id: a
+    text: Run `docker exec probe cat /var/log/error.log`.
+    explanation: '`docker exec` needs a running container.'
+  - id: b
+    text: Run `docker stats probe`.
+    explanation: '`docker stats` measures resource use of running containers; it does not explain why one stopped.'
+  - id: c
+    text: Run `docker logs probe`; the logs stay available while the container exists.
+    explanation: Correct. The error that ended it is usually in the last lines.
+  - id: d
+    text: Remove it with `docker rm probe` and read the logs afterwards.
+    explanation: Removing the container deletes its logs.
+  correct_option: c
+  explanation: '`docker logs` works on exited containers until they are removed; `docker exec` works only on running ones.'
+- id: ats138-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run a command with redirection inside a container.
+  source_readings:
+  - sections/section-010/module-20/course-020-run-commands-with-docker-exec.md
+  prompt: You want to create `/tmp/flag` with the text `on` inside the running container `orbit`. Which command does it?
+  options:
+  - id: a
+    text: '`docker exec orbit echo on > /tmp/flag`'
+    explanation: The host shell handles `>` and writes `/tmp/flag` on the host.
+  - id: b
+    text: '`docker run orbit sh -c ''echo on > /tmp/flag''`'
+    explanation: '`docker run` needs an image and makes a new container; `orbit` is a container.'
+  - id: c
+    text: '`docker exec orbit sh -c ''echo on > /tmp/flag''`'
+    explanation: Correct. The container's shell handles the `>` inside the container.
+  - id: d
+    text: '`docker exec -d orbit > /tmp/flag on`'
+    explanation: This sends the output of `docker exec` to a host file and runs no `echo`.
+  correct_option: c
+  explanation: Shell features such as `>` and `|` must be passed to `sh -c` to run inside the container.
+- id: ats138-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why a container port is not reachable by default.
+  source_readings:
+  - sections/section-010/module-30/course-010-publish-a-port.md
+  prompt: '`docker run -d --name beacon nginx:1.30.8-alpine` runs, and `docker ps` shows `80/tcp` in the `PORTS` column. Why does `curl http://localhost:80` on the host fail?'
+  options:
+  - id: a
+    text: nginx has not finished starting yet.
+    explanation: The server runs; it listens only inside the container.
+  - id: b
+    text: Port 80 on a host always needs `sudo`.
+    explanation: The request fails because nothing on the host listens, not because of permissions.
+  - id: c
+    text: nginx listens on port 80 inside the container's own network namespace, and no host port is published.
+    explanation: Correct. `80/tcp` without an arrow means the port is not published.
+  - id: d
+    text: The image does not declare port 80.
+    explanation: '`80/tcp` shows that it does; declaring a port does not publish it.'
+  correct_option: c
+  explanation: A container has its own network. `-p` makes `dockerd` forward a host port to it.
+- id: ats138-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Publish a port on a fixed host port.
+  source_readings:
+  - sections/section-010/module-30/course-010-publish-a-port.md
+  prompt: nginx listens on port 80 in the container. Which option makes it answer on host port 8080?
+  options:
+  - id: a
+    text: '`-p 8080:80`'
+    explanation: Correct. The host port comes first, the container port second.
+  - id: b
+    text: '`-p 80:8080`'
+    explanation: This forwards host port 80 to container port 8080, where nginx does not listen.
+  - id: c
+    text: '`--expose 8080`'
+    explanation: '`--expose` only declares a port; it publishes nothing.'
+  - id: d
+    text: '`-P 8080`'
+    explanation: '`-P` takes no port and publishes declared ports on random host ports.'
+  correct_option: a
+  explanation: The form is `-p HOST_PORT:CONTAINER_PORT`.
+- id: ats138-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Publish a port on the loopback address only.
+  source_readings:
+  - sections/section-010/module-30/course-020-host-addresses-and-random-ports.md
+  prompt: An administration page in the container `probe` must be reachable on host port 9090 from the host itself, but not from other machines. Which option fits?
+  options:
+  - id: a
+    text: '`-p 9090:80`'
+    explanation: This listens on every host address, also the ones other machines can reach.
+  - id: b
+    text: '`-p 9090:127.0.0.1:80`'
+    explanation: The host address goes first; this form is invalid.
+  - id: c
+    text: '`-p 127.0.0.1:9090:80`'
+    explanation: Correct. Only programs on the host can reach the loopback address.
+  - id: d
+    text: '`-p 0.0.0.0:9090:80`'
+    explanation: '`0.0.0.0` means every IPv4 address of the host.'
+  correct_option: c
+  explanation: '`-p HOST_IP:HOST_PORT:CONTAINER_PORT` limits the forwarding to one host address.'
+- id: ats138-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Let Docker choose the host port.
+  source_readings:
+  - sections/section-010/module-30/course-020-host-addresses-and-random-ports.md
+  prompt: What does `docker run -d -p 80 nginx:1.30.8-alpine` do?
+  options:
+  - id: a
+    text: Publishes host port 80 to container port 80.
+    explanation: That needs `-p 80:80`.
+  - id: b
+    text: Fails, because `-p` needs two port numbers.
+    explanation: The host port is optional.
+  - id: c
+    text: Only declares port 80 without publishing it.
+    explanation: That is what `EXPOSE` or `--expose` does; `-p` always publishes.
+  - id: d
+    text: Publishes container port 80 on a free host port that Docker chooses.
+    explanation: Correct. With only the container port, Docker picks the host port.
+  correct_option: d
+  explanation: The chosen port comes from the short-lived port range, often 32768 and up.
+- id: ats138-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Load environment variables from a file and add one more.
+  source_readings:
+  - sections/section-010/module-40/course-010-environment-variables.md
+  prompt: The file `settings.env` holds `LOG_LEVEL=info` and `APP_MODE=test`. Which command gives a container both of them and also `APP_REGION=eu-north`?
+  options:
+  - id: a
+    text: '`docker run alpine:3.24.4 env --env-file settings.env -e APP_REGION=eu-north`'
+    explanation: Words after the image are the command, so `env` gets them as arguments and Docker sets no variable.
+  - id: b
+    text: '`docker run -e settings.env -e APP_REGION=eu-north alpine:3.24.4 env`'
+    explanation: '`-e` without `=` copies a variable named `settings.env` from your shell; it does not read the file.'
+  - id: c
+    text: '`docker run --env-file settings.env,APP_REGION=eu-north alpine:3.24.4 env`'
+    explanation: '`--env-file` takes a file path only.'
+  - id: d
+    text: '`docker run --env-file settings.env -e APP_REGION=eu-north alpine:3.24.4 env`'
+    explanation: Correct. Both options go before the image, and Docker merges them.
+  correct_option: d
+  explanation: '`--env-file` reads `NAME=value` lines, and `-e` adds single variables.'
+- id: ats138-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Predict the value when a variable is set in a file and with -e.
+  source_readings:
+  - sections/section-010/module-40/course-010-environment-variables.md
+  prompt: '`app.env` contains `APP_COLOR=blue` and `GREETING="hello world"`. What does `docker run --rm --env-file app.env -e APP_COLOR=green alpine:3.24.4 sh -c ''echo $APP_COLOR $GREETING''` print?'
+  options:
+  - id: a
+    text: '`green "hello world"`'
+    explanation: Correct. `-e` wins over the file, and quotes in an env file stay in the value.
+  - id: b
+    text: '`blue hello world`'
+    explanation: The `-e` value wins, and the quotes are not removed.
+  - id: c
+    text: '`green hello world`'
+    explanation: Docker does not remove quotes from env file values.
+  - id: d
+    text: '`blue "hello world"`'
+    explanation: The same name set with `-e` replaces the value from the file.
+  correct_option: a
+  explanation: The env file format has no quoting; everything after the first `=` is the value.
+- id: ats138-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the environment that Docker stored for a container.
+  source_readings:
+  - sections/section-010/module-40/course-010-environment-variables.md
+  prompt: Which command shows the environment variables stored for the stopped container `relay`?
+  options:
+  - id: a
+    text: '`docker inspect -f ''{{json .Config.Env}}'' relay`'
+    explanation: Correct. The stored configuration is there also when the container does not run.
+  - id: b
+    text: '`docker exec relay env`'
+    explanation: '`docker exec` needs a running container.'
+  - id: c
+    text: '`docker logs relay`'
+    explanation: Logs show the output of the main process, not its environment.
+  - id: d
+    text: '`docker stats --no-stream relay`'
+    explanation: '`docker stats` shows resource use.'
+  correct_option: a
+  explanation: '`Config.Env` is part of the container''s configuration.'

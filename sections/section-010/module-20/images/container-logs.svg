@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">How docker logs reads the output of a container</title>
+  <desc id="desc">Inside the container, the main process writes to stdout and stderr. dockerd captures both streams and writes each line with a time stamp to a json-file log on the host. docker logs asks dockerd for the stored lines and prints them in the terminal.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b8494"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="40" width="220" height="190" rx="10" class="frame"/>
+  <text x="130" y="30" text-anchor="middle" class="label">CONTAINER api-138-0201</text>
+  <rect x="40" y="56" width="180" height="52" rx="8" class="blue"/>
+  <text x="130" y="78" text-anchor="middle" class="strong">main process</text>
+  <text x="130" y="98" text-anchor="middle" class="code">python (PID 1)</text>
+  <rect x="40" y="130" width="84" height="40" rx="8" class="ok"/>
+  <text x="82" y="155" text-anchor="middle" class="code">stdout</text>
+  <rect x="136" y="130" width="84" height="40" rx="8" class="ask"/>
+  <text x="178" y="155" text-anchor="middle" class="code">stderr</text>
+  <path d="M100 108 L86 128" class="line" marker-end="url(#arrow)"/>
+  <path d="M160 108 L174 128" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="320" y="110" width="160" height="60" rx="8" class="blue"/>
+  <text x="400" y="136" text-anchor="middle" class="code">dockerd</text>
+  <text x="400" y="156" text-anchor="middle">captures both</text>
+  <path d="M220 150 L318 140" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="560" y="40" width="260" height="60" rx="8" class="box"/>
+  <text x="690" y="66" text-anchor="middle">log file on the host</text>
+  <text x="690" y="86" text-anchor="middle" class="code">json-file, one line + time</text>
+  <path d="M480 125 C520 110 530 80 558 72" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="560" y="170" width="260" height="60" rx="8" class="ok"/>
+  <text x="690" y="196" text-anchor="middle" class="code">docker logs api-138-0201</text>
+  <text x="690" y="216" text-anchor="middle">prints stored lines</text>
+  <path d="M690 100 L690 168" class="line" marker-end="url(#arrow)"/>
+</svg>

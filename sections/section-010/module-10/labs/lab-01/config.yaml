@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-138-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+# The lab runs in one Ubuntu 24.04 VM. Change the base image only on the
+# image.source line below (one place per lab).
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 20
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: web-running
+    description: The container web-138-0101 runs nginx:1.30.8-alpine in the background
+    type: file
+    source: vm/validate-web-running.sh
+    points: 1
+  - name: cache-stopped
+    description: The container cache-138-0101 is stopped but not removed
+    type: file
+    source: vm/validate-cache-stopped.sh
+    points: 1
+  - name: old-removed
+    description: The container old-138-0101 is removed
+    type: file
+    source: vm/validate-old-removed.sh
+    points: 1
+  - name: job-running
+    description: The created container job-138-0101 has been started and runs
+    type: file
+    source: vm/validate-job-running.sh
+    points: 1

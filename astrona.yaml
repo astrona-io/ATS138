@@ -1,0 +1,244 @@
+# Course manifest for ATS138 - Running Containers (Docker Fundamentals, ATP026).
+#
+# Docker Fundamentals has no certification exam: the certification block
+# names the course (code DOCKER), as in the Tekton track, with no domain,
+# weight or exam key. The domain weight is in ATP026 path.yaml.
+training:
+  id: ATS138
+  title: 'Docker Fundamentals: Running Containers'
+  maturity: alpha
+  description: 'Beginner course material for the Running Containers domain of Docker Fundamentals: the
+    life of a container, reading logs, running commands inside a container, inspecting and measuring containers,
+    publishing ports, and setting environment variables, commands, entrypoints and resource limits.
+
+    '
+  certification:
+    name: Docker Fundamentals
+    code: DOCKER
+    provider: Astrona
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Running Containers
+  description: 'Start, stop and remove containers, look inside them, publish their ports, and configure
+    them with environment variables, commands and limits.
+
+    '
+  status: alpha
+  content:
+  - type: reading
+    title: Running Containers
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: The Life Of A Container
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Run A Container
+    path: sections/section-010/module-10/course-010-run-a-container.md
+  - type: reading
+    title: The States Of A Container
+    path: sections/section-010/module-10/course-020-the-states-of-a-container.md
+  - type: reading
+    title: Stop, Start, Restart And Remove
+    path: sections/section-010/module-10/course-030-stop-start-restart-remove.md
+  - type: reading
+    title: Manage The Lifecycle Of Containers — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Manage The Lifecycle Of Containers
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: running-containers
+    task_kind: build
+    learning_goals:
+    - Start a named container in the background
+    - Stop, start and remove containers and keep the ones that must stay
+    - Read container states with docker ps -a
+    tags:
+    - containers
+    - lifecycle
+    - docker-ps
+    resources:
+    - name: docker container run
+      url: https://docs.docker.com/reference/cli/docker/container/run/
+    - name: docker container stop
+      url: https://docs.docker.com/reference/cli/docker/container/stop/
+    - name: docker container rm
+      url: https://docs.docker.com/reference/cli/docker/container/rm/
+  - type: reading
+    title: Manage The Lifecycle Of Containers — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: The Life Of A Container'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Look Inside A Running Container
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Read Container Logs
+    path: sections/section-010/module-20/course-010-read-container-logs.md
+  - type: reading
+    title: Run Commands With docker exec
+    path: sections/section-010/module-20/course-020-run-commands-with-docker-exec.md
+  - type: reading
+    title: Inspect And Measure Containers
+    path: sections/section-010/module-20/course-030-inspect-and-stats.md
+  - type: reading
+    title: Inspect A Running Application — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Inspect A Running Application
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 20m
+    topic: running-containers
+    task_kind: troubleshooting
+    learning_goals:
+    - Read the logs of a container
+    - Run a command inside a running container with docker exec
+    - Read one field with docker inspect --format
+    - Find the busiest container with docker stats
+    tags:
+    - containers
+    - logs
+    - docker-exec
+    - docker-inspect
+    resources:
+    - name: docker container logs
+      url: https://docs.docker.com/reference/cli/docker/container/logs/
+    - name: docker container exec
+      url: https://docs.docker.com/reference/cli/docker/container/exec/
+    - name: docker inspect
+      url: https://docs.docker.com/reference/cli/docker/inspect/
+    - name: docker container stats
+      url: https://docs.docker.com/reference/cli/docker/container/stats/
+  - type: reading
+    title: Inspect A Running Application — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Look Inside A Running Container'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Publish Container Ports
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Publish A Port
+    path: sections/section-010/module-30/course-010-publish-a-port.md
+  - type: reading
+    title: Host Addresses And Random Ports
+    path: sections/section-010/module-30/course-020-host-addresses-and-random-ports.md
+  - type: reading
+    title: Find Published Ports
+    path: sections/section-010/module-30/course-030-find-published-ports.md
+  - type: reading
+    title: Publish Container Ports — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Publish Container Ports
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: running-containers
+    task_kind: build
+    learning_goals:
+    - Publish a container port on a fixed host port
+    - Publish a port on 127.0.0.1 only
+    - Find the host port Docker chose with docker port
+    tags:
+    - containers
+    - ports
+    - networking
+    resources:
+    - name: Port publishing and mapping
+      url: https://docs.docker.com/engine/network/port-publishing/
+    - name: docker container port
+      url: https://docs.docker.com/reference/cli/docker/container/port/
+  - type: reading
+    title: Publish Container Ports — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Publish Container Ports'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Configure A Container At Start
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Environment Variables
+    path: sections/section-010/module-40/course-010-environment-variables.md
+  - type: reading
+    title: Command And Entrypoint
+    path: sections/section-010/module-40/course-020-command-and-entrypoint.md
+  - type: reading
+    title: Memory And CPU Limits
+    path: sections/section-010/module-40/course-030-memory-and-cpu-limits.md
+  - type: reading
+    title: Configure Containers At Start — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Configure Containers At Start
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: running-containers
+    task_kind: build
+    learning_goals:
+    - Pass environment variables with -e and --env-file
+    - Override the command and the entrypoint of an image
+    - Limit the memory and CPU of a container
+    tags:
+    - containers
+    - environment-variables
+    - entrypoint
+    - resource-limits
+    resources:
+    - name: docker container run
+      url: https://docs.docker.com/reference/cli/docker/container/run/
+    - name: Resource constraints
+      url: https://docs.docker.com/engine/containers/resource_constraints/
+  - type: reading
+    title: Configure Containers At Start — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Configure A Container At Start'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 15
+    pass_score: 70

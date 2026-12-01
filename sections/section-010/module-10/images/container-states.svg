@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="840" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">The states of a container</title>
+  <desc id="desc">docker create leads to the created state. docker start or docker run lead to running. docker pause leads to paused and docker unpause back to running. docker stop, or the process ending, leads to exited, and docker start leads from exited back to running. docker rm removes a created or exited container; docker rm -f also removes a running one.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b8494"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text x="90" y="30" text-anchor="middle" class="label">IMAGE</text>
+  <rect x="20" y="44" width="140" height="48" rx="8" class="box"/>
+  <text x="90" y="73" text-anchor="middle" class="code">busybox:1.37.0</text>
+
+  <rect x="250" y="44" width="140" height="48" rx="8" class="blue"/>
+  <text x="320" y="73" text-anchor="middle" class="strong">created</text>
+
+  <rect x="510" y="44" width="140" height="48" rx="8" class="ok"/>
+  <text x="580" y="73" text-anchor="middle" class="strong">running</text>
+
+  <rect x="690" y="170" width="130" height="48" rx="8" class="ask"/>
+  <text x="755" y="199" text-anchor="middle" class="strong">paused</text>
+
+  <rect x="510" y="240" width="140" height="48" rx="8" class="box"/>
+  <text x="580" y="269" text-anchor="middle" class="strong">exited</text>
+
+  <rect x="250" y="320" width="140" height="48" rx="8" class="drop"/>
+  <text x="320" y="349" text-anchor="middle" class="strong bad">removed</text>
+
+  <path d="M160 68 L248 68" class="line" marker-end="url(#arrow)"/>
+  <text x="204" y="60" text-anchor="middle" class="code">create</text>
+
+  <path d="M390 68 L508 68" class="line" marker-end="url(#arrow)"/>
+  <text x="449" y="60" text-anchor="middle" class="code">start</text>
+
+  <path d="M90 92 C90 140 400 120 520 92" class="line" marker-end="url(#arrow)"/>
+  <text x="250" y="134" text-anchor="middle" class="code">docker run = create + start</text>
+
+  <path d="M650 80 C700 100 740 130 748 168" class="line" marker-end="url(#arrow)"/>
+  <text x="742" y="112" class="code">pause</text>
+  <path d="M720 170 C690 140 670 110 646 92" class="line" marker-end="url(#arrow)"/>
+  <text x="604" y="140" class="code">unpause</text>
+
+  <path d="M560 92 L560 238" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="170" class="code">stop, kill,</text>
+  <text x="440" y="188" class="code">process ends</text>
+
+  <path d="M600 238 L600 92" class="line" marker-end="url(#arrow)"/>
+  <text x="610" y="214" class="code">start, restart</text>
+
+  <path d="M510 264 C440 264 400 290 380 318" class="line" marker-end="url(#arrow)"/>
+  <text x="430" y="300" class="code">rm</text>
+
+  <path d="M300 92 L300 318" class="line" marker-end="url(#arrow)"/>
+  <text x="292" y="210" text-anchor="end" class="code">rm</text>
+
+  <text x="404" y="384" class="code bad">rm -f also removes a running container</text>
+</svg>

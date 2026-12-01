@@ -1,0 +1,171 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats138-010-03
+course_id: ATS138
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Publish Container Ports
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats138-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why a container port is not reachable by default.
+  source_readings:
+  - sections/section-010/module-30/course-010-publish-a-port.md
+  prompt: '`docker run -d --name beacon nginx:1.30.8-alpine` runs, and `docker ps` shows `80/tcp` in the `PORTS` column. Why does `curl http://localhost:80` on the host fail?'
+  options:
+  - id: a
+    text: nginx has not finished starting yet.
+    explanation: The server runs; it listens only inside the container.
+  - id: b
+    text: Port 80 on a host always needs `sudo`.
+    explanation: The request fails because nothing on the host listens, not because of permissions.
+  - id: c
+    text: nginx listens on port 80 inside the container's own network namespace, and no host port is published.
+    explanation: Correct. `80/tcp` without an arrow means the port is not published.
+  - id: d
+    text: The image does not declare port 80.
+    explanation: '`80/tcp` shows that it does; declaring a port does not publish it.'
+  correct_option: c
+  explanation: A container has its own network. `-p` makes `dockerd` forward a host port to it.
+- id: ats138-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Publish a port on a fixed host port.
+  source_readings:
+  - sections/section-010/module-30/course-010-publish-a-port.md
+  prompt: nginx listens on port 80 in the container. Which option makes it answer on host port 8080?
+  options:
+  - id: a
+    text: '`-p 8080:80`'
+    explanation: Correct. The host port comes first, the container port second.
+  - id: b
+    text: '`-p 80:8080`'
+    explanation: This forwards host port 80 to container port 8080, where nginx does not listen.
+  - id: c
+    text: '`--expose 8080`'
+    explanation: '`--expose` only declares a port; it publishes nothing.'
+  - id: d
+    text: '`-P 8080`'
+    explanation: '`-P` takes no port and publishes declared ports on random host ports.'
+  correct_option: a
+  explanation: The form is `-p HOST_PORT:CONTAINER_PORT`.
+- id: ats138-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Publish a port on the loopback address only.
+  source_readings:
+  - sections/section-010/module-30/course-020-host-addresses-and-random-ports.md
+  prompt: An administration page in the container `probe` must be reachable on host port 9090 from the host itself, but not from other machines. Which option fits?
+  options:
+  - id: a
+    text: '`-p 9090:80`'
+    explanation: This listens on every host address, also the ones other machines can reach.
+  - id: b
+    text: '`-p 9090:127.0.0.1:80`'
+    explanation: The host address goes first; this form is invalid.
+  - id: c
+    text: '`-p 127.0.0.1:9090:80`'
+    explanation: Correct. Only programs on the host can reach the loopback address.
+  - id: d
+    text: '`-p 0.0.0.0:9090:80`'
+    explanation: '`0.0.0.0` means every IPv4 address of the host.'
+  correct_option: c
+  explanation: '`-p HOST_IP:HOST_PORT:CONTAINER_PORT` limits the forwarding to one host address.'
+- id: ats138-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Let Docker choose the host port.
+  source_readings:
+  - sections/section-010/module-30/course-020-host-addresses-and-random-ports.md
+  prompt: What does `docker run -d -p 80 nginx:1.30.8-alpine` do?
+  options:
+  - id: a
+    text: Publishes host port 80 to container port 80.
+    explanation: That needs `-p 80:80`.
+  - id: b
+    text: Fails, because `-p` needs two port numbers.
+    explanation: The host port is optional.
+  - id: c
+    text: Only declares port 80 without publishing it.
+    explanation: That is what `EXPOSE` or `--expose` does; `-p` always publishes.
+  - id: d
+    text: Publishes container port 80 on a free host port that Docker chooses.
+    explanation: Correct. With only the container port, Docker picks the host port.
+  correct_option: d
+  explanation: The chosen port comes from the short-lived port range, often 32768 and up.
+- id: ats138-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain EXPOSE and -P.
+  source_readings:
+  - sections/section-010/module-30/course-020-host-addresses-and-random-ports.md
+  prompt: An image declares port 5000 with `EXPOSE`. You run it without `-p` or `-P`. Is port 5000 reachable from the host's port 5000?
+  options:
+  - id: a
+    text: No. `EXPOSE` only declares the port; `-p` or `-P` publishes it.
+    explanation: Correct. `-P` would publish it on a random host port.
+  - id: b
+    text: Yes. `EXPOSE` publishes the port on the same host port.
+    explanation: '`EXPOSE` publishes nothing by itself.'
+  - id: c
+    text: Yes, but only on `127.0.0.1`.
+    explanation: Nothing is published at all.
+  - id: d
+    text: No, because port 5000 is reserved on Linux.
+    explanation: Port 5000 is a normal port.
+  correct_option: a
+  explanation: '`EXPOSE` tells `-P` which ports to publish and fills the `PORTS` column; it opens no host port.'
+- id: ats138-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a published port for a script.
+  source_readings:
+  - sections/section-010/module-30/course-030-find-published-ports.md
+  prompt: Which command prints the host side of the binding for container port 80 of `relay`, such as `0.0.0.0:32770`?
+  options:
+  - id: a
+    text: '`docker inspect -f ''{{.HostConfig.PortBindings}}'' relay`'
+    explanation: For a random port, the request record holds an empty `HostPort`.
+  - id: b
+    text: '`docker ps --port relay`'
+    explanation: '`docker ps` has no `--port` option.'
+  - id: c
+    text: '`docker port relay 80/tcp`'
+    explanation: Correct. With a container port, `docker port` prints only the host address and port.
+  - id: d
+    text: '`docker exec relay netstat -tln`'
+    explanation: This lists ports inside the container, not on the host.
+  correct_option: c
+  explanation: '`docker port` and `NetworkSettings.Ports` show the real bindings; `HostConfig.PortBindings` shows the request.'
+- id: ats138-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Fix a port conflict.
+  source_readings:
+  - sections/section-010/module-30/course-030-find-published-ports.md
+  prompt: '`docker run -d --name orbit -p 8080:80 nginx:1.30.8-alpine` fails with `Bind for :::8080 failed: port is already allocated`. What is true?'
+  options:
+  - id: a
+    text: The container was not made, so you can retry with the same name at once.
+    explanation: The container was made; the name is taken until you remove it.
+  - id: b
+    text: nginx inside the container already uses port 80.
+    explanation: The error is about the host port 8080.
+  - id: c
+    text: The image has no `EXPOSE 8080`.
+    explanation: '`-p` works on any port, declared or not.'
+  - id: d
+    text: Another container or host program holds port 8080, and `orbit` stays behind in the `Created` state.
+    explanation: Correct. Remove it, then choose a free port or stop the other user of 8080.
+  correct_option: d
+  explanation: One host port on one address can lead to one container only.

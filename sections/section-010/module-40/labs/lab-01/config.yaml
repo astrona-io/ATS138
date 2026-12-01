@@ -1,0 +1,62 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-138-lab-010-04-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+# The lab runs in one Ubuntu 24.04 VM. Change the base image only on the
+# image.source line below (one place per lab).
+runtime:
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 20
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: env-loaded
+    description: envcheck-138-0401 runs with the variables of app-138-0401.env and APP_REGION=eu-north
+    type: file
+    source: vm/validate-env-loaded.sh
+    points: 1
+  - name: command-override
+    description: greeter-138-0401 ran busybox with the command echo hello-138-0401
+    type: file
+    source: vm/validate-command-override.sh
+    points: 1
+  - name: entrypoint-override
+    description: redis-version-138-0401 ran redis-server --version as its entrypoint and command
+    type: file
+    source: vm/validate-entrypoint-override.sh
+    points: 1
+  - name: limits-set
+    description: limited-138-0401 runs nginx with 128 MiB of memory and half a CPU
+    type: file
+    source: vm/validate-limits-set.sh
+    points: 1

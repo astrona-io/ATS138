@@ -64,7 +64,7 @@ modules:
     difficulty: beginner
     estimated_duration: 15m
     topic: running-containers
-    task_kind: operate
+    task_kind: build
     learning_goals:
     - Start a named container in the background
     - Stop, start and remove containers and keep the ones that must stay
@@ -108,7 +108,7 @@ modules:
     difficulty: beginner
     estimated_duration: 20m
     topic: running-containers
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Read the logs of a container
     - Run a command inside a running container with docker exec

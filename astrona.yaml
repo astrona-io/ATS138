@@ -6,6 +6,7 @@
 training:
   id: ATS138
   title: 'Docker Fundamentals: Running Containers'
+  maturity: alpha
   description: 'Beginner course material for the Running Containers domain of Docker Fundamentals: the
     life of a container, reading logs, running commands inside a container, inspecting and measuring containers,
     publishing ports, and setting environment variables, commands, entrypoints and resource limits.
@@ -69,6 +70,10 @@ modules:
     - Start a named container in the background
     - Stop, start and remove containers and keep the ones that must stay
     - Read container states with docker ps -a
+    tags:
+    - containers
+    - lifecycle
+    - docker-ps
     resources:
     - name: docker container run
       url: https://docs.docker.com/reference/cli/docker/container/run/
@@ -114,6 +119,11 @@ modules:
     - Run a command inside a running container with docker exec
     - Read one field with docker inspect --format
     - Find the busiest container with docker stats
+    tags:
+    - containers
+    - logs
+    - docker-exec
+    - docker-inspect
     resources:
     - name: docker container logs
       url: https://docs.docker.com/reference/cli/docker/container/logs/
@@ -160,6 +170,10 @@ modules:
     - Publish a container port on a fixed host port
     - Publish a port on 127.0.0.1 only
     - Find the host port Docker chose with docker port
+    tags:
+    - containers
+    - ports
+    - networking
     resources:
     - name: Port publishing and mapping
       url: https://docs.docker.com/engine/network/port-publishing/
@@ -202,6 +216,11 @@ modules:
     - Pass environment variables with -e and --env-file
     - Override the command and the entrypoint of an image
     - Limit the memory and CPU of a container
+    tags:
+    - containers
+    - environment-variables
+    - entrypoint
+    - resource-limits
     resources:
     - name: docker container run
       url: https://docs.docker.com/reference/cli/docker/container/run/

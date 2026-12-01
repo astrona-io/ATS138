@@ -1,0 +1,171 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats138-010-04
+course_id: ATS138
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Configure A Container At Start
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats138-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Load environment variables from a file and add one more.
+  source_readings:
+  - sections/section-010/module-40/course-010-environment-variables.md
+  prompt: The file `settings.env` holds `LOG_LEVEL=info` and `APP_MODE=test`. Which command gives a container both of them and also `APP_REGION=eu-north`?
+  options:
+  - id: a
+    text: '`docker run alpine:3.24.4 env --env-file settings.env -e APP_REGION=eu-north`'
+    explanation: Words after the image are the command, so `env` gets them as arguments and Docker sets no variable.
+  - id: b
+    text: '`docker run -e settings.env -e APP_REGION=eu-north alpine:3.24.4 env`'
+    explanation: '`-e` without `=` copies a variable named `settings.env` from your shell; it does not read the file.'
+  - id: c
+    text: '`docker run --env-file settings.env,APP_REGION=eu-north alpine:3.24.4 env`'
+    explanation: '`--env-file` takes a file path only.'
+  - id: d
+    text: '`docker run --env-file settings.env -e APP_REGION=eu-north alpine:3.24.4 env`'
+    explanation: Correct. Both options go before the image, and Docker merges them.
+  correct_option: d
+  explanation: '`--env-file` reads `NAME=value` lines, and `-e` adds single variables.'
+- id: ats138-010-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Predict the value when a variable is set in a file and with -e.
+  source_readings:
+  - sections/section-010/module-40/course-010-environment-variables.md
+  prompt: '`app.env` contains `APP_COLOR=blue` and `GREETING="hello world"`. What does `docker run --rm --env-file app.env -e APP_COLOR=green alpine:3.24.4 sh -c ''echo $APP_COLOR $GREETING''` print?'
+  options:
+  - id: a
+    text: '`green "hello world"`'
+    explanation: Correct. `-e` wins over the file, and quotes in an env file stay in the value.
+  - id: b
+    text: '`blue hello world`'
+    explanation: The `-e` value wins, and the quotes are not removed.
+  - id: c
+    text: '`green hello world`'
+    explanation: Docker does not remove quotes from env file values.
+  - id: d
+    text: '`blue "hello world"`'
+    explanation: The same name set with `-e` replaces the value from the file.
+  correct_option: a
+  explanation: The env file format has no quoting; everything after the first `=` is the value.
+- id: ats138-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the environment that Docker stored for a container.
+  source_readings:
+  - sections/section-010/module-40/course-010-environment-variables.md
+  prompt: Which command shows the environment variables stored for the stopped container `relay`?
+  options:
+  - id: a
+    text: '`docker inspect -f ''{{json .Config.Env}}'' relay`'
+    explanation: Correct. The stored configuration is there also when the container does not run.
+  - id: b
+    text: '`docker exec relay env`'
+    explanation: '`docker exec` needs a running container.'
+  - id: c
+    text: '`docker logs relay`'
+    explanation: Logs show the output of the main process, not its environment.
+  - id: d
+    text: '`docker stats --no-stream relay`'
+    explanation: '`docker stats` shows resource use.'
+  correct_option: a
+  explanation: '`Config.Env` is part of the container''s configuration.'
+- id: ats138-010-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how the entrypoint and the command combine.
+  source_readings:
+  - sections/section-010/module-40/course-020-command-and-entrypoint.md
+  prompt: An image has `Entrypoint` `["docker-entrypoint.sh"]` and `Cmd` `["redis-server"]`. What is the main process of `docker run cache-image redis-server --port 7000`?
+  options:
+  - id: a
+    text: '`redis-server --port 7000`'
+    explanation: Only `--entrypoint` removes the entrypoint.
+  - id: b
+    text: '`docker-entrypoint.sh redis-server --port 7000`'
+    explanation: Correct. Words after the image replace `Cmd`, and the entrypoint stays in front.
+  - id: c
+    text: '`docker-entrypoint.sh redis-server redis-server --port 7000`'
+    explanation: The new words replace the image's command; they are not added to it.
+  - id: d
+    text: '`redis-server`'
+    explanation: The words after the image are used, not ignored.
+  correct_option: b
+  explanation: Docker joins the entrypoint and the command, entrypoint first.
+- id: ats138-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Replace the entrypoint of an image with arguments.
+  source_readings:
+  - sections/section-010/module-40/course-020-command-and-entrypoint.md
+  prompt: You want to run `redis-server --version` in `redis:8.8.4-alpine` without its entrypoint script. Which command does that?
+  options:
+  - id: a
+    text: '`docker run --entrypoint "redis-server --version" redis:8.8.4-alpine`'
+    explanation: Docker looks for one program with that whole name and fails with `executable file not found in $PATH`.
+  - id: b
+    text: '`docker run redis:8.8.4-alpine redis-server --version`'
+    explanation: This prints the version too, but through `docker-entrypoint.sh`.
+  - id: c
+    text: '`docker run redis:8.8.4-alpine --entrypoint redis-server --version`'
+    explanation: After the image, `--entrypoint` is part of the command, not a Docker option.
+  - id: d
+    text: '`docker run --entrypoint redis-server redis:8.8.4-alpine --version`'
+    explanation: Correct. `--entrypoint` takes the program, and the argument goes after the image.
+  correct_option: d
+  explanation: '`--entrypoint` replaces the entrypoint and clears the image''s command.'
+- id: ats138-010-04-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read memory and CPU limits from a container.
+  source_readings:
+  - sections/section-010/module-40/course-030-memory-and-cpu-limits.md
+  prompt: '`docker run -d --name tile --memory 256m --cpus 1.5 nginx:1.30.8-alpine` ran. What does `docker inspect -f ''{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}'' tile` print?'
+  options:
+  - id: a
+    text: '`256m 1.5`'
+    explanation: Inspect shows numbers in bytes and nano CPUs, not the options as typed.
+  - id: b
+    text: '`256000000 1500`'
+    explanation: One MiB is 1048576 bytes, and one CPU is 1000000000 nano CPUs.
+  - id: c
+    text: '`0 0`'
+    explanation: Zero means no limit; this container has limits.
+  - id: d
+    text: '`268435456 1500000000`'
+    explanation: Correct. 256 MiB in bytes and 1.5 CPUs in billionths of a CPU.
+  correct_option: d
+  explanation: '`HostConfig.Memory` is in bytes; `HostConfig.NanoCpus` is in billionths of a CPU.'
+- id: ats138-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise a container ended by the out-of-memory killer.
+  source_readings:
+  - sections/section-010/module-40/course-030-memory-and-cpu-limits.md
+  prompt: A container with `--memory 32m` exited with code 137 and printed no error. Which check confirms the memory limit caused it?
+  options:
+  - id: a
+    text: '`docker inspect -f ''{{.State.OOMKilled}}''` prints `true`'
+    explanation: Correct. Docker records that the kernel's OOM killer ended the process.
+  - id: b
+    text: '`docker logs` shows `out of memory`'
+    explanation: The process gets `SIGKILL` and has no chance to print an error.
+  - id: c
+    text: '`docker stats` shows 100% CPU'
+    explanation: CPU use says nothing about the memory limit.
+  - id: d
+    text: Exit code 137 alone proves it
+    explanation: 137 means `SIGKILL`, which `docker kill` also sends.
+  correct_option: a
+  explanation: Exit code 137 is `SIGKILL`; `OOMKilled` tells you the memory limit was the reason.

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">What docker stop does</title>
+  <desc id="desc">The Docker CLI asks dockerd to stop a container. dockerd sends SIGTERM to process ID 1. If the process exits, the stop ends at once. If it does not exit within the grace period of 10 seconds, dockerd sends SIGKILL, and the kernel ends the process. The container is then exited.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b8494"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="90" width="140" height="56" rx="8" class="box"/>
+  <text x="90" y="114" text-anchor="middle" class="code">docker stop</text>
+  <text x="90" y="134" text-anchor="middle">Docker CLI</text>
+
+  <rect x="210" y="90" width="140" height="56" rx="8" class="blue"/>
+  <text x="280" y="114" text-anchor="middle" class="code">dockerd</text>
+  <text x="280" y="134" text-anchor="middle">sends SIGTERM</text>
+
+  <path d="M160 118 L208 118" class="line" marker-end="url(#arrow)"/>
+  <path d="M350 118 L400 118" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="402" y="90" width="130" height="56" rx="8" class="ask"/>
+  <text x="467" y="114" text-anchor="middle">process ID 1</text>
+  <text x="467" y="134" text-anchor="middle">handles it?</text>
+
+  <path d="M532 108 C580 70 610 50 640 50" class="line" marker-end="url(#arrow)"/>
+  <text x="560" y="62" class="good strong">yes</text>
+  <rect x="642" y="24" width="178" height="52" rx="8" class="ok"/>
+  <text x="731" y="46" text-anchor="middle">exits at once</text>
+  <text x="731" y="66" text-anchor="middle" class="code">redis: 0.5 s</text>
+
+  <path d="M532 128 C580 170 610 190 640 190" class="line" marker-end="url(#arrow)"/>
+  <text x="560" y="182" class="bad strong">no</text>
+  <rect x="642" y="160" width="178" height="68" rx="8" class="drop"/>
+  <text x="731" y="182" text-anchor="middle">after 10 s grace period</text>
+  <text x="731" y="200" text-anchor="middle" class="code">SIGKILL</text>
+  <text x="731" y="218" text-anchor="middle" class="code">sleep: 10.2 s</text>
+
+  <text x="420" y="240" text-anchor="middle" class="label">BOTH PATHS END IN THE EXITED STATE</text>
+</svg>
